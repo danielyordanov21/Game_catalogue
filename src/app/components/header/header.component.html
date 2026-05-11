@@ -1,0 +1,28 @@
+<div id="header" class="shadow p-3 mb-5 d-flex align-items-center">
+  <div id="homeBtn">
+    <button (click)="toggleCatalogue()" aria-label="Toggle catalogue"><img src="/assets/images/Game-Catalogue-logo.png" alt="☰"></button>
+  </div>
+
+  <div class="middle flex-grow-1 text-center">
+    <h1 class="m-0">Game Catalogue</h1>
+  </div>
+
+  <div id="account-section" class="text-end">
+    <ng-container *ngIf="user; else guestLinks">
+      <div class="lil d-flex align-items-center">
+        <span class="me-3" *ngIf="user.name">Hi, {{ user.name }}</span>
+        <button mat-raised-button routerLink="/profile">Profile</button>
+        <button mat-raised-button (click)="logout()">Logout</button>
+      </div>
+    </ng-container>
+
+    <ng-template #guestLinks>
+      <div class="d-flex">
+        <a mat-raised-button routerLink="/login">Login</a>
+        <a mat-raised-button routerLink="/register">Register</a>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<catalogue (toggleCatalogue)="toggleCatalogue()"></catalogue>
